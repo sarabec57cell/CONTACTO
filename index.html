@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    }
+
+    .caja {
+      width: 340px;
+      margin: 80px auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h2 {
+      color: #6a5acd;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #a6c1ee;
+      box-shadow: 0 0 5px #a6c1ee;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff9a9e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff758c;
+    }
+
+    .mensaje {
+      margin-top: 10px;
+      color: #4CAF50;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="caja">
+  <h2>Contacto</h2>
+
+  <form onsubmit="mostrarMensaje(event)">
+    <input type="text" placeholder="Nombre" required>
+    <input type="text" placeholder="Apellido" required>
+
+    <input 
+      type="tel" 
+      placeholder="Teléfono (10 dígitos)" 
+      maxlength="10"
+      pattern="[0-9]{10}"
+      required
+      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+    >
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="mensaje" class="mensaje">✨ ¡Formulario enviado correctamente!</p>
+</div>
+
+<script>
+  function mostrarMensaje(event) {
+    event.preventDefault();
+
+    let tel = event.target.querySelector('input[type="tel"]').value;
+    if (tel.length !== 10) {
+      alert("El teléfono debe tener exactamente 10 dígitos");
+      return;
+    }
+
+    document.getElementById("mensaje").style.display = "block";
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>
